@@ -1,11 +1,11 @@
-// Review the exact built page in Chrome with native JPEG XL support.
+// Review the exact static page in Chrome with native JPEG XL support.
 const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const destination = 'https://mcretro.net/chirp/';
-const url = pathToFileURL(path.resolve('_site/index.html')).href;
+const url = pathToFileURL(path.resolve('index.html')).href;
 
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });

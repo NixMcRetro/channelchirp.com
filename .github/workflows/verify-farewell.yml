@@ -14,17 +14,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-      - name: Build and verify splash output
-        run: python3 moving-home/build.py _site
+      - name: Verify static website in place
+        run: python3 .github/scripts/verify-static.py
       - name: Check links with Lychee
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
-            --root-dir ${{ github.workspace }}/_site
+            --root-dir ${{ github.workspace }}
             --verbose
             --no-progress
             --accept 200,429,530,403,503,406
-            './_site/index.html'
+            './index.html'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Set up Node.js for browser tests
@@ -34,16 +34,10 @@ jobs:
       - name: Verify desktop and mobile layouts
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
-          node moving-home/verify-browser.cjs
+          node .github/scripts/verify-browser.cjs
       - name: Upload browser screenshots
         uses: actions/upload-artifact@v4
         with:
           name: moving-home-browser-preview
           path: moving-home-preview/
-          if-no-files-found: error
-      - name: Upload verified site for review
-        uses: actions/upload-artifact@v4
-        with:
-          name: farewell-site-preview
-          path: _site/
           if-no-files-found: error
