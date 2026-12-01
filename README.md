@@ -14,7 +14,7 @@ Three cheeky green-cheeked conures, a whole lot of mischief and absolutely no sh
 
 ## 📚 A Little Piece of Our History
 
-The posts, photographs, sounds and code from before the move have been archived, and the adventures live on at [McRetro.net](https://mcretro.net/chirp/). 💾
+Our posts, photographs, sounds and code from before the move have been archived, and the adventures live on at [McRetro.net](https://mcretro.net/chirp/). 💾
 
 This repository is home to our little farewell page at [ChannelChirp.com](https://channelchirp.com/). 🛠️
 
