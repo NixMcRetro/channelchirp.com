@@ -1,13 +1,11 @@
-# 🦜 Channel Chirp Has Moved! 🏡
+# Channel Chirp
 
-The adventures of Pudge, Tillie and Chip live on at **[McRetro.net](https://mcretro.net/chirp/)**! 💚
+The static farewell website for Channel Chirp, relocated from ChannelChirp/website. The original HTML, JPEG XL images and favicons are preserved byte-for-byte.
 
-❤️ 🦜 ❤️ 🦜 ❤️ 🦜 ❤️
+Publish from main / (root) using GitHub Pages branch deployment. The empty .nojekyll file disables Jekyll. No custom build or deploy workflow is required. The verification-only GitHub Actions workflow checks the static files and runs the original browser tests on pull requests.
 
-This repository contains the farewell page for channelchirp.com. The original articles, photographs, videos and Soundborb have moved to McRetro.net. The original website's Git history is preserved separately.
+During staging, CNAME is deliberately absent so branch publication cannot request channelchirp.com. Configure the custom domain only during the separately approved cutover. The original CNAME is preserved in earlier commits and the final production backup. Do not modify DNS or account verification until the cutover.
 
-- [Visit our new home](https://mcretro.net/chirp/)
-- [Soundborb](https://mcretro.net/chirp/soundborb/)
-- [Build and verification instructions](moving-home/README.md)
+The root-relative manifest icons are intended for the final custom domain; test those again after cutover.
 
-Chirp, chirp, **quack!** 🦜💚
+Visit https://mcretro.net/chirp/ for the adventures of Pudge, Tillie and Chip.

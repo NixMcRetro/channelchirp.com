@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""Build only the moving-home page, never the historical website."""
+"""Verify the static farewell website in place; never build or deploy it."""
 from pathlib import Path
-from shutil import copyfile
 from html.parser import HTMLParser
 import hashlib
 import json
-import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DESTINATION = "https://mcretro.net/chirp/"
 OUTPUTS = {
-    "index.html": "moving-home/index.html",
-    "borbs1.jxl": "moving-home/borbs1.jxl",
-    "borbs2.jxl": "moving-home/borbs2.jxl",
+    "index.html": "index.html",
+    "borbs1.jxl": "borbs1.jxl",
+    "borbs2.jxl": "borbs2.jxl",
     "favicons/apple-touch-icon.png": "favicons/apple-touch-icon.png",
     "favicons/favicon-96x96.png": "favicons/favicon-96x96.png",
     "favicons/favicon.ico": "favicons/favicon.ico",
@@ -20,9 +18,9 @@ OUTPUTS = {
     "favicons/site.webmanifest": "favicons/site.webmanifest",
     "favicons/web-app-manifest-192x192.png": "favicons/web-app-manifest-192x192.png",
     "favicons/web-app-manifest-512x512.png": "favicons/web-app-manifest-512x512.png",
-    "CNAME": "CNAME",
 }
 ASSET_BLOBS = {
+    "index.html": "03bc37073ff82c9f98c2cc0df7ee21bd9d960e2d",
     "borbs1.jxl": "51d4cffa2c7acdd6bdd0b598a08876d189a96090",
     "borbs2.jxl": "8556eb3cc802e960b0e992cfe6a3ddc306c70741",
     "favicons/apple-touch-icon.png": "99dbff7b44d8630ec14e7b72b8e2f6631d48a425",
@@ -32,7 +30,6 @@ ASSET_BLOBS = {
     "favicons/site.webmanifest": "e24bdda178c2baf67bc7e570dc5484dbec1a9f50",
     "favicons/web-app-manifest-192x192.png": "7377b370cc7cc0c41a130fa5ec44fd5d5b2534e6",
     "favicons/web-app-manifest-512x512.png": "b151298840a4bf69803971ae17e0a2db8422bf1c",
-    "CNAME": "1954fdc78dde9033d862dc4845665c2f1b7cbb4e",
 }
 
 class Splash(HTMLParser):
@@ -74,18 +71,14 @@ class Splash(HTMLParser):
         if tag == "noscript":
             self.in_noscript = False
 
-def build(destination):
-    if destination.exists() and (not destination.is_dir() or any(destination.iterdir())):
-        raise SystemExit("Refusing to build into a non-empty destination.")
-    destination.mkdir(parents=True, exist_ok=True)
-    for target, source in OUTPUTS.items():
-        path = destination / target
-        path.parent.mkdir(parents=True, exist_ok=True)
-        copyfile(ROOT / source, path)
-    actual = {p.relative_to(destination).as_posix()
-              for p in destination.rglob("*") if p.is_file()}
-    if actual != set(OUTPUTS):
-        raise SystemExit(f"Unexpected published files: {actual}")
+def verify(destination):
+    if not (destination / ".nojekyll").is_file():
+        raise SystemExit("Missing .nojekyll.")
+    expected = set(OUTPUTS)
+    if any(not (destination / p).is_file() for p in expected):
+        raise SystemExit("Missing website file.")
+    if set(p.name for p in (destination / "favicons").iterdir()) != {p.split("/")[1] for p in expected if p.startswith("favicons/")}:
+        raise SystemExit("Unexpected favicon files.")
     html = (destination / "index.html").read_text(encoding="utf-8")
     if any(chr(c) in html for c in (8211, 8212)):
         raise SystemExit("Long dash punctuation is not allowed.")
@@ -102,12 +95,11 @@ def build(destination):
             or parser.images[1].get("alt") != ""
             or any(i.get("width") != "1124" or i.get("height") != "1399" for i in parser.images)):
         raise SystemExit("Splash markup does not meet the publication contract.")
-    if (destination / "CNAME").read_text().strip() != "channelchirp.com":
-        raise SystemExit("Custom domain changed.")
+    cname = destination / "CNAME"
+    if cname.exists() and cname.read_bytes() != b"channelchirp.com\n":
+        raise SystemExit("Unexpected custom domain.")
     for target, source in OUTPUTS.items():
         data = (destination / target).read_bytes()
-        if data != (ROOT / source).read_bytes():
-            raise SystemExit(f"Copied file differs from source: {target}")
         if target in ASSET_BLOBS:
             blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
             if blob != ASSET_BLOBS[target]:
@@ -120,10 +112,8 @@ def build(destination):
     if any(not (destination / src.lstrip("/")).is_file() for src in manifest_icons):
         raise SystemExit("Manifest references a missing icon.")
     print("Verified published files:")
-    for name in sorted(actual):
+    for name in sorted(expected):
         print(f"  {name}")
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python3 moving-home/build.py DESTINATION")
-    build(Path(sys.argv[1]).resolve())
+    verify(ROOT)
