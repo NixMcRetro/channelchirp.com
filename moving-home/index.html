@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Channel Chirp has moved to McRetro.net. Visit the new home of Pudge, Tillie and Chip's adventures and videos.">
+  <noscript><meta http-equiv="refresh" content="60; url=https://mcretro.net/chirp/"></noscript>
+  <title>Channel Chirp</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="favicons/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="favicons/favicon.svg">
+  <link rel="shortcut icon" href="favicons/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Chirp">
+  <link rel="manifest" href="favicons/site.webmanifest">
+  <style>
+    /* Original Lighthouse palette and type stack; no remote font or script requests. */
+    :root {
+      color-scheme: light;
+      --charcoal: #424242;
+      --green: #29a518;
+      --ink: #000;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(.75rem, 3vw, 1.5rem);
+      background: var(--charcoal);
+      color: var(--ink);
+      font: 1.125rem/1.6 Lato, "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    main {
+      width: min(44rem, 100%);
+      margin: 0 auto;
+      padding: clamp(1rem, 4vw, 2rem);
+      background: #fff;
+      border-bottom: .4rem solid var(--green);
+      border-radius: .25rem;
+      box-shadow: 0 2px 8px #0003;
+      text-align: center;
+    }
+    .flock {
+      display: grid;
+      position: relative;
+      width: 100%;
+      max-width: 26rem;
+      max-width: min(26rem, 48svh);
+      margin: 0 auto .75rem;
+      border: 1px solid var(--ink);
+      padding: 1px;
+      background: #fff;
+    }
+    .flock img {
+      grid-area: 1 / 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: opacity 600ms ease-in-out;
+    }
+    .flock .photo { opacity: 0; }
+    @media (hover: hover) and (pointer: fine) {
+      .flock:hover .photo { opacity: 1; }
+    }
+    /* Touchscreens have no hover: alternate the two images every five seconds. */
+    @media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+      .flock .photo {
+        transition: none;
+        animation: flock-crossfade 10s ease-in-out infinite;
+        animation-play-state: running;
+      }
+    }
+    @keyframes flock-crossfade {
+      0%, 44% { opacity: 0; }
+      50%, 94% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .flock:focus-visible .photo { opacity: 1; }
+    .flock:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      .flock img { transition: none; }
+    }
+    .redirect-note { margin: .5rem auto 0; color: var(--ink); font-size: .9em; }
+    .progress { max-width: 300px; height: 4px; margin: 1.5rem auto .5rem; border-radius: 4px; background: #d8ddd5; overflow: hidden; }
+    #bar { height: 100%; width: 100%; background: var(--green); }
+    #cancel { color: var(--ink); font: inherit; border: 0; background: none; padding: 0; text-decoration: underline; cursor: pointer; }
+    #cancel:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .farewell { margin-bottom: 0; }
+    .hearts { margin: 0 auto; }
+    p { margin: 0 auto 1rem; max-width: 36rem; }
+    .home-link { color: var(--ink); text-decoration: underline; text-underline-offset: .15em; }
+    .home-link:hover { color: var(--ink); }
+    .home-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    /* Keep the farewell near the top on phones and compact browser windows. */
+    @media (max-width: 800px), (max-height: 800px) {
+      body { place-items: start center; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Channel Chirp">
+    <a class="flock" href="https://mcretro.net/chirp/" aria-label="Visit our new home at McRetro.net">
+      <img src="borbs1.jxl" width="1124" height="1399" alt="Watercolour of Pudge, Tillie and Chip together.">
+      <img class="photo" src="borbs2.jxl" width="1124" height="1399" alt="" aria-hidden="true">
+    </a>
+    <p class="farewell">Channel Chirp has moved to <a class="home-link" href="https://mcretro.net/chirp/">McRetro.net</a>.<br>The adventures of Pudge, Tillie and Chip live on!</p>
+    <p class="hearts">❤️ 🦜 ❤️ 🦜 ❤️ 🦜 ❤️</p>
+    <div class="progress" aria-hidden="true" id="progress" hidden><div id="bar"></div></div>
+    <p class="redirect-note"><span id="status">Automatically redirecting in 60 seconds…</span> <button id="cancel" type="button" aria-label="Cancel automatic redirect" hidden>abort?</button></p>
+  </main>
+  <script>
+    (() => {
+      const duration = 60000, destination = 'https://mcretro.net/chirp/';
+      const status = document.getElementById('status'), bar = document.getElementById('bar');
+      const cancel = document.getElementById('cancel'), progress = document.getElementById('progress');
+      const start = performance.now();
+      progress.hidden = false;
+      cancel.hidden = false;
+      const timer = setInterval(() => {
+        const remaining = Math.max(0, duration - (performance.now() - start));
+        status.textContent = 'Automatically redirecting in ' + Math.ceil(remaining / 1000) + ' seconds…';
+        bar.style.width = (remaining / duration * 100) + '%';
+        if (remaining === 0) {
+          clearInterval(timer);
+          window.location.replace(destination);
+        }
+      }, 100);
+      cancel.addEventListener('click', () => {
+        clearInterval(timer);
+        status.textContent = 'Automatic redirect cancelled.';
+        cancel.hidden = true;
+        progress.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>
