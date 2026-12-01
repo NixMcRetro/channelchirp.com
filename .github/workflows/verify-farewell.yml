@@ -1,0 +1,49 @@
+name: Verify Channel Chirp farewell page
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Build and verify splash output
+        run: python3 moving-home/build.py _site
+      - name: Check links with Lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --root-dir ${{ github.workspace }}/_site
+            --verbose
+            --no-progress
+            --accept 200,429,530,403,503,406
+            './_site/index.html'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js for browser tests
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Verify desktop and mobile layouts
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          node moving-home/verify-browser.cjs
+      - name: Upload browser screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: moving-home-browser-preview
+          path: moving-home-preview/
+          if-no-files-found: error
+      - name: Upload verified site for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: farewell-site-preview
+          path: _site/
+          if-no-files-found: error
