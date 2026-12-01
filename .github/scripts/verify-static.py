@@ -96,8 +96,8 @@ def verify(destination):
             or any(i.get("width") != "1124" or i.get("height") != "1399" for i in parser.images)):
         raise SystemExit("Splash markup does not meet the publication contract.")
     cname = destination / "CNAME"
-    if cname.exists() and cname.read_bytes() != b"channelchirp.com\n":
-        raise SystemExit("Unexpected custom domain.")
+    if not cname.is_file() or cname.read_bytes() not in (b"channelchirp.com", b"channelchirp.com\n"):
+        raise SystemExit("Missing or unexpected custom domain.")
     for target, source in OUTPUTS.items():
         data = (destination / target).read_bytes()
         if target in ASSET_BLOBS:
