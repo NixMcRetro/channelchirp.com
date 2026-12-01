@@ -19,13 +19,3 @@ Our posts, photographs, sounds and code from before the move have been archived,
 This repository is home to our little farewell page at [ChannelChirp.com](https://channelchirp.com/). 🛠️
 
 Thank you for being part of our little flock! Chirp, chirp, **quack!** 🦜💚
-
-## 🛠️ Website and Publishing
-
-The original HTML, JPEG XL images and favicons are preserved byte-for-byte.
-
-Publish from main / (root) using GitHub Pages branch deployment. The empty .nojekyll file disables Jekyll. No custom build or deploy workflow is required. The verification-only GitHub Actions workflow checks the static files and runs the original browser tests on pull requests.
-
-Production is hosted at https://channelchirp.com/ with the custom domain configured in GitHub Pages. Keep the root CNAME file containing channelchirp.com. GitHub may write it without a trailing newline; the verification script accepts either form.
-
-The root-relative manifest icons are intended for the production custom domain.
