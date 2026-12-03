@@ -20,7 +20,8 @@ OUTPUTS = {
     "favicons/web-app-manifest-512x512.png": "favicons/web-app-manifest-512x512.png",
 }
 ASSET_BLOBS = {
-    "index.html": "03bc37073ff82c9f98c2cc0df7ee21bd9d960e2d",
+    # Farewell layout refined in 6ed3678; retain exact-byte verification.
+    "index.html": "cc95a7882e1764002d3bca55735c62284f39a686",
     "borbs1.jxl": "51d4cffa2c7acdd6bdd0b598a08876d189a96090",
     "borbs2.jxl": "8556eb3cc802e960b0e992cfe6a3ddc306c70741",
     "favicons/apple-touch-icon.png": "99dbff7b44d8630ec14e7b72b8e2f6631d48a425",
