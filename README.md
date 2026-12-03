@@ -1,8 +1,8 @@
 # 🦜 Channel Chirp Has Moved! 🏡
 
-Pudge, Tillie and Chip have found their forever home at **[McRetro.net](https://mcretro.net/chirp/)**! 💚
+Pudge, Tillie, and Chip have found their forever home at **[McRetro.net](https://mcretro.net/chirp/)**! 💚
 
-Three cheeky green-cheeked conures, a whole lot of mischief and absolutely no shortage of personality. The original adventures live on at our new nest, along with the videos and Soundborb. 🎥🎶✨
+Three cheeky green-cheeked conures, a whole lot of mischief, and absolutely no shortage of personality. The original adventures live on at our new nest, along with the videos and Soundborb. 🎥🎶✨
 
 ❤️ 🦜 ❤️ 🦜 ❤️ 🦜 ❤️
 
@@ -14,7 +14,7 @@ Three cheeky green-cheeked conures, a whole lot of mischief and absolutely no sh
 
 ## 📚 A Little Piece of Our History
 
-Our posts, photographs, sounds and code from before the move have been archived, and the adventures live on at [McRetro.net](https://mcretro.net/chirp/). 💾
+Our posts, photographs, sounds, and code from before the move have been archived, and the adventures live on at [McRetro.net](https://mcretro.net/chirp/). 💾
 
 This repository is home to our little farewell page at [ChannelChirp.com](https://channelchirp.com/). 🛠️
 
