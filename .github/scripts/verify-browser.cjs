@@ -56,8 +56,13 @@ const url = pathToFileURL(path.resolve('index.html')).href;
       const [main, hearts, redirect] = result.farewell;
       assert.ok(Math.abs(main.center - hearts.center) < 1, name + ': hearts off centre');
       assert.ok(Math.abs(result.imageTextGap - .75 * result.rootFontSize) < 1, name + ': unexpected image-to-text gap');
-      // The published farewell card is top aligned at all viewport sizes.
-      assert.ok(Math.abs(main.top - result.topPadding) < 1, name + ': layout not top aligned');
+      // Roomy desktops centre the card; mobile keeps its original top alignment.
+      if (mobile) {
+        assert.ok(Math.abs(main.top - result.topPadding) < 1, name + ': layout not top aligned');
+      } else {
+        assert.ok(Math.abs(main.top - (result.height - main.bottom)) < 1, name + ': layout not vertically centred');
+        assert.ok(main.top >= result.topPadding - 1, name + ': top padding lost');
+      }
       assert.ok(Math.abs(main.center - redirect.center) < 1, name + ': redirect off centre');
       assert.ok(hearts.bottom <= redirect.top, name + ': redirect must follow hearts');
       assert.ok(result.documentWidth <= width, name + ': horizontal overflow');
