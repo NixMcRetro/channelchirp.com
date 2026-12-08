@@ -94,10 +94,12 @@
     .home-link { color: var(--ink); text-decoration: underline; text-underline-offset: .15em; }
     .home-link:hover { color: var(--ink); }
     .home-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-    /* Keep the card near the top on larger desktop screens too. */
+    /* Centre the card on roomy desktops; preserve top alignment on smaller screens.
+       Safe alignment keeps the start accessible if the card exceeds the viewport. */
     @media (min-width: 801px) and (min-height: 801px) {
       body {
-        padding-top: clamp(24px, 4vh, 64px);
+        align-items: center;
+        align-items: safe center;
       }
     }
   </style>
